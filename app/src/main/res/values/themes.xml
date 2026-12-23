@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.XDownloader" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#1D9BF0</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
+    <style name="Theme.XDown" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/primary_btn</item>
+        <item name="colorOnPrimary">@color/primary_btn_text</item>
+        <item name="colorSecondary">@color/accent_blue</item>
+        <item name="colorSurface">@color/bg_surface</item>
+        <item name="android:colorBackground">@color/bg_base</item>
+        <item name="android:statusBarColor">@color/bg_base</item>
+        <item name="android:navigationBarColor">@color/bg_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

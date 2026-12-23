@@ -8,3 +8,10 @@
 /captures
 .externalNativeBuild
 .cxx
+cookies.txt
+**/cookies.txt
+*.apk
+local.properties
+.gradle/
+build/
+app/build/

@@ -6,6 +6,7 @@ import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -30,6 +31,7 @@ class LoginActivity : AppCompatActivity() {
             insets
         }
 
+        findViewById<ImageButton>(R.id.btnCloseLogin).setOnClickListener { finish() }
         webView = findViewById(R.id.webView)
         val btnSave = findViewById<MaterialButton>(R.id.btnSaveCookies)
 
@@ -40,21 +42,15 @@ class LoginActivity : AppCompatActivity() {
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
-            databaseEnabled = true
             userAgentString = userAgentString.replace("; wv", "")
         }
 
         webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
-                return false
-            }
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = false
         }
 
         webView.loadUrl("https://x.com/i/flow/login")
-
-        btnSave.setOnClickListener {
-            exportWebViewCookies()
-        }
+        btnSave.setOnClickListener { exportWebViewCookies() }
     }
 
     private fun exportWebViewCookies() {
@@ -79,17 +75,13 @@ class LoginActivity : AppCompatActivity() {
         }
 
         if (!cookieMap.containsKey("auth_token")) {
-            Toast.makeText(
-                this,
-                "Belum terdeteksi login (auth_token kosong). Selesaikan login di X dulu ya!",
-                Toast.LENGTH_LONG
-            ).show()
+            Toast.makeText(this, "Selesaikan proses masuk X dulu lalu tekan Simpan.", Toast.LENGTH_LONG).show()
             return
         }
 
         val sb = StringBuilder()
         sb.append("# Netscape HTTP Cookie File\n")
-        sb.append("# Generated locally by XDownloader\n\n")
+        sb.append("# Generated locally by xdown v2.0\n\n")
 
         val expiry = "2147483647"
         listOf(".x.com", ".twitter.com").forEach { domain ->
@@ -98,10 +90,8 @@ class LoginActivity : AppCompatActivity() {
             }
         }
 
-        val cookieFile = File(filesDir, "cookies.txt")
-        cookieFile.writeText(sb.toString())
-
-        Toast.makeText(this, "Cookies X berhasil disimpan (${cookieMap.size} item)!", Toast.LENGTH_SHORT).show()
+        File(filesDir, "cookies.txt").writeText(sb.toString())
+        Toast.makeText(this, "Sesi X berhasil disimpan", Toast.LENGTH_SHORT).show()
         setResult(RESULT_OK)
         finish()
     }

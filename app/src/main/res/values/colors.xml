@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_base">#0D0F12</color>
+    <color name="bg_surface">#15181E</color>
+    <color name="bg_elevated">#1D212A</color>
+    <color name="border_hairline">#262B36</color>
+    <color name="border_focus">#3B4252</color>
+    <color name="primary_btn">#F3F4F6</color>
+    <color name="primary_btn_text">#0D0F12</color>
+    <color name="accent_blue">#60A5FA</color>
+    <color name="accent_blue_dim">#2460A5FA</color>
+    <color name="status_green">#34D399</color>
+    <color name="status_amber">#FBBF24</color>
+    <color name="status_amber_dim">#1FFBBF24</color>
+    <color name="status_red">#F87171</color>
+    <color name="status_red_dim">#24F87171</color>
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="text_muted">#6B7280</color>
+</resources>
